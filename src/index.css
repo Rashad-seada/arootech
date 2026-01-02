@@ -1,0 +1,116 @@
+@font-face {
+    font-family: 'RH-Zak';
+    src: url('/fonts/ArbFONTS-RH-Zak-Thin.otf') format('opentype');
+    font-weight: 100;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'RH-Zak';
+    src: url('/fonts/ArbFONTS-RH-Zak-Reg.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'RH-Zak';
+    src: url('/fonts/ArbFONTS-RH-Zak-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-space-blue text-white font-sans antialiased overflow-x-hidden selection:bg-cyan-neon/30;
+
+        /* Custom scrollbar for webkit */
+        &::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+            @apply bg-space-blue;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            @apply bg-slate-gray/30 rounded-full hover:bg-cyan-neon/50;
+        }
+    }
+}
+
+@layer utilities {
+    .glass-card {
+        @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
+    }
+
+    .glass-card-hover {
+        @apply hover:bg-white/10 hover:border-cyan-neon/30 transition-all duration-300;
+    }
+
+    .text-glow {
+        text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    }
+
+    .dir-rtl {
+        direction: rtl;
+    }
+}
+
+.starfield {
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 130px 80px, #ffffff, rgba(0, 0, 0, 0));
+    background-size: 200px 200px;
+    animation: star-move 100s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes star-move {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 1000px;
+    }
+}
+
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-scroll {
+    animation: scroll 30s linear infinite;
+}
+
+/* Reverse scroll for RTL if needed, but marquee usually goes one way */
+.dir-rtl .animate-scroll {
+    animation: scroll-rtl 30s linear infinite;
+}
+
+@keyframes scroll-rtl {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(50%);
+    }
+}
